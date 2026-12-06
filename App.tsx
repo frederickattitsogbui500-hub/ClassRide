@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -92,7 +92,7 @@ function RootNavigator() {
 }
 
 export default function App() {
-  return (
+  const content = (
     <AppProvider>
       <NavigationContainer>
         <StatusBar style="auto" />
@@ -100,8 +100,31 @@ export default function App() {
       </NavigationContainer>
     </AppProvider>
   );
+
+  // Web only: render the app in a centered phone-width column so the
+  // interface does not stretch across a wide desktop screen.
+  // Native (iOS/Android) is completely unchanged.
+  if (Platform.OS !== 'web') {
+    return content;
+  }
+
+  return (
+    <View style={styles.webShell}>
+      <View style={styles.webColumn}>{content}</View>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
+  webShell: { flex: 1, backgroundColor: colors.navyDark, alignItems: 'center' },
+  webColumn: {
+    flex: 1,
+    width: '100%',
+    maxWidth: 430,
+    backgroundColor: colors.background,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    borderColor: colors.navySoft,
+  },
 });
