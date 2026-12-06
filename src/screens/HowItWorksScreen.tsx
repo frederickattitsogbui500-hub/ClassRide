@@ -7,7 +7,7 @@ import { Card, PrimaryButton } from '../components/ui';
 const SECTIONS: { title: string; body: string }[] = [
   {
     title: '1 · Set up once',
-    body: 'Three quick screens: welcome, then your school and timetable (your real classes are already filled in), then home and travel — home area, travel mode, travel time, transit system, and your PRESTO balance if you want it.',
+    body: 'Three quick screens: welcome, then your school and timetable (your real classes are already filled in), then home and travel — home area, travel mode, travel time, transit system, and your PRESTO balance if you want it. Trying the demo? Tap "Use your own timetable" on the welcome screen to start with a blank timetable and enter your own classes.',
   },
   {
     title: '2 · Home — the leave-by countdown',

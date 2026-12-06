@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ClassItem, Settings } from '../data/timetable';
 import {
   loadClasses,
@@ -16,6 +16,8 @@ interface AppState {
   settings: Settings;
   addClass: (cls: ClassItem) => void;
   removeClass: (id: string) => void;
+  /** Start setup with a blank timetable (demo visitors entering their own classes). */
+  startOwnTimetable: () => void;
   updateSettings: (patch: Partial<Settings>) => void;
   completeOnboarding: () => void;
   restartOnboarding: () => void;
@@ -69,13 +71,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  const updateSettings = (patch: Partial<Settings>) => {
+  const updateSettings = useCallback((patch: Partial<Settings>) => {
     setSettings((prev) => {
       const next = { ...prev, ...patch };
       void saveSettings(next);
       return next;
     });
-  };
+  }, []);
+
+  const startOwnTimetable = useCallback(() => {
+    // Blank slate for someone trying the demo with their own classes:
+    // clear the seeded classes (stored as an empty list, so it stays empty
+    // on the next launch) and clear the pre-filled school so step 2 starts
+    // empty too. Settings like travel time stay as they are.
+    setClasses([]);
+    void saveClasses([]);
+    updateSettings({ school: '' });
+  }, [updateSettings]);
 
   const completeOnboarding = () => {
     setOnboarded(true);
@@ -95,11 +107,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       settings,
       addClass,
       removeClass,
+      startOwnTimetable,
       updateSettings,
       completeOnboarding,
       restartOnboarding,
     }),
-    [ready, onboarded, classes, settings],
+    [ready, onboarded, classes, settings, startOwnTimetable, updateSettings],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

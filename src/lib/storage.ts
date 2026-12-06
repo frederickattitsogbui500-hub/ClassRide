@@ -8,9 +8,12 @@ const ONBOARDED_KEY = 'classride.onboarded.v1';
 export async function loadClasses(): Promise<ClassItem[]> {
   try {
     const raw = await AsyncStorage.getItem(CLASSES_KEY);
+    // No saved list yet: first launch, seed with the demo timetable.
     if (!raw) return SEED_CLASSES;
     const parsed = JSON.parse(raw) as ClassItem[];
-    if (!Array.isArray(parsed) || parsed.length === 0) return SEED_CLASSES;
+    if (!Array.isArray(parsed)) return SEED_CLASSES;
+    // A saved empty list is deliberate (e.g. "Use your own timetable") —
+    // keep it empty instead of re-seeding.
     return parsed;
   } catch {
     return SEED_CLASSES;

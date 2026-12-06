@@ -40,6 +40,10 @@ by screen. Nothing here needs an account, and everything works offline.
 The first screen explains the idea in one line: ClassRide tells you exactly
 when to leave home so you never miss class. Tap **Get Started**.
 
+Trying the demo with your own classes? Tap **Use your own timetable**
+instead — it starts with a blank timetable so you can enter your own school
+and classes.
+
 ### 2. Set-up, step 1: school & timetable
 
 Your real classes are already filled in — check they look right, add one if

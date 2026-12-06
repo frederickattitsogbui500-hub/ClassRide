@@ -2,10 +2,12 @@ import React from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { colors, fontSize } from '../theme';
-import { PrimaryButton } from '../components/ui';
+import { PrimaryButton, SecondaryButton } from '../components/ui';
+import { useApp } from '../context/AppContext';
 
 export default function OnboardingWelcome() {
   const navigation = useNavigation<any>();
+  const { startOwnTimetable } = useApp();
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -27,6 +29,13 @@ export default function OnboardingWelcome() {
         </View>
 
         <PrimaryButton label="Get Started" onPress={() => navigation.navigate('OnboardingTimetable')} />
+        <SecondaryButton
+          label="Use your own timetable"
+          onPress={() => {
+            startOwnTimetable();
+            navigation.navigate('OnboardingTimetable');
+          }}
+        />
         <Text style={styles.footnote}>Set-up takes about 2 minutes.</Text>
         <TouchableOpacity onPress={() => navigation.navigate('HowItWorks')}>
           <Text style={styles.howLink}>How it works →</Text>

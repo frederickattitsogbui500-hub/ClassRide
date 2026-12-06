@@ -81,8 +81,9 @@ export default function OnboardingTimetable() {
         <Text style={styles.step}>Step 2 of 3</Text>
         <Text style={styles.title}>Add your school &amp; timetable</Text>
         <Text style={styles.sub}>
-          Your timetable is already filled in with your real classes. Add, remove, or
-          change anything — it takes about a minute.
+          {classes.length === 0
+            ? 'Start with a blank timetable — add your own classes below with the course, day, times, and room. It takes about a minute.'
+            : 'Your timetable is already filled in with your real classes. Add, remove, or change anything — it takes about a minute.'}
         </Text>
 
         <SectionTitle>Your school</SectionTitle>
