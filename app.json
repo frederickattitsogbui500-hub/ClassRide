@@ -2,6 +2,9 @@
   "expo": {
     "name": "ClassRide",
     "slug": "classride",
+    "experiments": {
+      "baseUrl": "/ClassRide"
+    },
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
