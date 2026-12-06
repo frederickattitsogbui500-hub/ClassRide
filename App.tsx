@@ -151,7 +151,24 @@ function RootNavigator() {
 export default function App() {
   const content = (
     <AppProvider>
-      <NavigationContainer>
+      {/*
+        Linking is intentionally OFF. The demo is hosted under the
+        /ClassRide subpath on GitHub Pages, and React Navigation builds
+        root-relative tab hrefs (e.g. /Main/Timetable) that ignore the
+        subpath — tapping a tab then did a full browser navigation to a
+        page that does not exist (GitHub 404). With linking disabled,
+        the tab buttons have no href, taps only navigate in-app, and
+        the address bar stays on the demo URL. No deep-link handling
+        existed before, so nothing is lost; native behaviour is
+        unchanged. (prefixes is required by the type but is not used
+        on web; it records the deployed base URL.)
+      */}
+      <NavigationContainer
+        linking={{
+          enabled: false,
+          prefixes: ['https://frederickattitsogbui500-hub.github.io/ClassRide'],
+        }}
+      >
         <StatusBar style="auto" />
         <RootNavigator />
       </NavigationContainer>
