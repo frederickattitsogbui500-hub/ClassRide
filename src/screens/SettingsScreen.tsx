@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Alert, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { colors, fontSize } from '../theme';
 import { Chip, Field, PrimaryButton, SecondaryButton, SectionTitle } from '../components/ui';
 import { useApp } from '../context/AppContext';
@@ -7,6 +8,7 @@ import { TRANSIT_SYSTEMS, TRAVEL_MODES, type TravelMode } from '../data/timetabl
 import { isFirebaseConfigured } from '../lib/firebase';
 
 export default function SettingsScreen() {
+  const navigation = useNavigation<any>();
   const { settings, updateSettings, restartOnboarding } = useApp();
 
   const [homeAddress, setHomeAddress] = useState(settings.homeAddress);
@@ -91,6 +93,8 @@ export default function SettingsScreen() {
 
         <SectionTitle>About</SectionTitle>
         <Text style={styles.hintText}>ClassRide v1.0.0 — built with React Native + Expo.</Text>
+        <View style={styles.spacer} />
+        <SecondaryButton label="How it works" onPress={() => navigation.navigate('HowItWorks')} />
         <View style={styles.spacer} />
         <SecondaryButton
           label="Start onboarding again"

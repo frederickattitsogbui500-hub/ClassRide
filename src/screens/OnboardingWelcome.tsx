@@ -1,5 +1,5 @@
 import React from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { colors, fontSize } from '../theme';
 import { PrimaryButton } from '../components/ui';
@@ -28,6 +28,9 @@ export default function OnboardingWelcome() {
 
         <PrimaryButton label="Get Started" onPress={() => navigation.navigate('OnboardingTimetable')} />
         <Text style={styles.footnote}>Set-up takes about 2 minutes.</Text>
+        <TouchableOpacity onPress={() => navigation.navigate('HowItWorks')}>
+          <Text style={styles.howLink}>How it works →</Text>
+        </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
   );
@@ -78,5 +81,12 @@ const styles = StyleSheet.create({
     fontSize: fontSize.small,
     textAlign: 'center',
     marginTop: 14,
+  },
+  howLink: {
+    color: colors.green,
+    fontSize: fontSize.small,
+    fontWeight: '700',
+    textAlign: 'center',
+    marginTop: 10,
   },
 });

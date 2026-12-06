@@ -30,6 +30,81 @@ waiting for your keys).
 Default travel time is 85 minutes (Brampton → Progress Campus by transit) —
 change it in Settings.
 
+## How it works — a walkthrough for testers
+
+First time opening the app or the web demo? Here is the whole thing, screen
+by screen. Nothing here needs an account, and everything works offline.
+
+### 1. Welcome — tap Get Started
+
+The first screen explains the idea in one line: ClassRide tells you exactly
+when to leave home so you never miss class. Tap **Get Started**.
+
+### 2. Set-up, step 1: school & timetable
+
+Your real classes are already filled in — check they look right, add one if
+something is missing, or remove one you dropped. (Photo and calendar import
+are coming in v2.)
+
+### 3. Set-up, step 2: home & travel
+
+Tell the app where home is, how you usually travel, how long the trip
+usually takes, and which transit system you use. You can also type in your
+PRESTO balance here — that is optional.
+
+### 4. Home — the leave-by countdown
+
+This is the screen you will check every morning. The big card shows your
+next class, and under it a live **"Leave by"** countdown that ticks every
+second.
+
+The number means: **leave by = class start − travel time − 10-minute
+buffer**. The default travel time is 85 minutes (Brampton → Progress
+Campus by transit) with a 10-minute buffer — both can be changed in
+Settings.
+
+Under the countdown you also see the scheduled transit times (labelled
+"scheduled, not live" — live times are v2), today's classes, and your
+PRESTO balance. Tap any class to see its trip.
+
+### 5. Timetable
+
+Your week at a glance. Swipe between days and tap a class to see its trip.
+
+### 6. Trip planner
+
+Your route from home to campus, step by step, with times: leave home, ride
+to campus, walk to your room. Use the travel-mode chips (bus / train /
+subway / walking / cycling / driving) to see how the times change. If a
+class is online, the planner says so — no trip needed.
+
+### 7. Alerts
+
+Right now this is one example alert ("Your bus is running late") so you can
+see how a delay warning will look. Tap **Show faster route** to see the
+alternative. Real live alerts are coming in v2.
+
+### 8. Wallet
+
+Your PRESTO balance, typed in by you. There is no public way to read a
+PRESTO balance automatically, so v1 keeps it manual — tap the card to
+update it.
+
+### 9. Settings
+
+Change your home, travel mode, travel time, safety buffer, and transit
+system here. You can also see whether Firebase is connected and start the
+onboarding again. Open Settings from the **Settings** button at the top of
+the Home screen.
+
+### How to test it
+
+- **Monday morning test:** open the app before the 10:30 AM Programming 2
+  class — the countdown should say leave by **8:55**.
+- **Trip planner:** switch travel modes and watch the departure times change.
+- **Alerts:** tap **Show faster route** on the example alert.
+- **Settings:** change the safety buffer and check that the countdown moves.
+
 ## Run it on your iPhone (Expo Go)
 
 1. **Install the tools** (once, on your Windows laptop):
@@ -86,7 +161,7 @@ src/lib/firebase.ts        Firebase config (placeholders — fill in your keys)
 src/context/AppContext.tsx App state (classes, settings, onboarding)
 src/components/ui.tsx      Shared Card, buttons, chips, text fields
 src/screens/              Onboarding ×3, Home, Timetable, Trip, Alerts,
-                          Wallet, Settings
+                          Wallet, Settings, How it works
 ```
 
 ## What's stubbed for v2 (deliberately not in v1)

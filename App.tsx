@@ -15,6 +15,7 @@ import TripScreen from './src/screens/TripScreen';
 import AlertsScreen from './src/screens/AlertsScreen';
 import WalletScreen from './src/screens/WalletScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
+import HowItWorksScreen from './src/screens/HowItWorksScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -60,6 +61,11 @@ function RootNavigator() {
             component={SettingsScreen}
             options={{ headerShown: true, title: 'Settings', headerTintColor: colors.navy }}
           />
+          <Stack.Screen
+            name="HowItWorks"
+            component={HowItWorksScreen}
+            options={{ headerShown: true, title: 'How it works', headerTintColor: colors.navy }}
+          />
         </>
       ) : (
         <>
@@ -73,6 +79,11 @@ function RootNavigator() {
             name="OnboardingHomeTravel"
             component={OnboardingHomeTravel}
             options={{ headerShown: true, title: 'Home & travel', headerTintColor: colors.navy }}
+          />
+          <Stack.Screen
+            name="HowItWorks"
+            component={HowItWorksScreen}
+            options={{ headerShown: true, title: 'How it works', headerTintColor: colors.navy }}
           />
         </>
       )}
