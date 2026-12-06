@@ -1,11 +1,11 @@
 import React from 'react';
-import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createBottomTabNavigator, type BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
 import { AppProvider, useApp } from './src/context/AppContext';
-import { colors } from './src/theme';
+import { colors, radius } from './src/theme';
 import OnboardingWelcome from './src/screens/OnboardingWelcome';
 import OnboardingTimetable from './src/screens/OnboardingTimetable';
 import OnboardingHomeTravel from './src/screens/OnboardingHomeTravel';
@@ -20,22 +20,79 @@ import HowItWorksScreen from './src/screens/HowItWorksScreen';
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
+// Pill tab button: clear opacity feedback when a tab is pressed.
+function PillTabButton(props: BottomTabBarButtonProps) {
+  return <TouchableOpacity {...props} activeOpacity={0.7} />;
+}
+
 function MainTabs() {
   return (
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.greenDark,
         tabBarInactiveTintColor: colors.textSecondary,
-        tabBarStyle: { backgroundColor: colors.white, borderTopColor: colors.cardBorder },
+        tabBarButton: PillTabButton,
+        tabBarStyle: {
+          backgroundColor: colors.white,
+          borderTopWidth: 0,
+          paddingTop: 8,
+          paddingBottom: 8,
+          elevation: 8,
+          shadowColor: colors.navy,
+          shadowOffset: { width: 0, height: -2 },
+          shadowOpacity: 0.08,
+          shadowRadius: 8,
+        },
+        // Each tab is an oval pill: the active one fills with its own
+        // soft accent colour, inactive ones stay plain and muted.
+        tabBarItemStyle: {
+          borderRadius: 999,
+          marginHorizontal: 4,
+          marginVertical: 6,
+        },
         tabBarLabelStyle: { fontSize: 12, fontWeight: '700' },
       }}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Timetable" component={TimetableScreen} />
-      <Tab.Screen name="Trip" component={TripScreen} />
-      <Tab.Screen name="Alerts" component={AlertsScreen} />
-      <Tab.Screen name="Wallet" component={WalletScreen} />
+      <Tab.Screen
+        name="Home"
+        component={HomeScreen}
+        options={{
+          tabBarActiveTintColor: colors.greenDark,
+          tabBarActiveBackgroundColor: colors.greenSoft,
+        }}
+      />
+      <Tab.Screen
+        name="Timetable"
+        component={TimetableScreen}
+        options={{
+          tabBarActiveTintColor: colors.blueDark,
+          tabBarActiveBackgroundColor: colors.blueSoft,
+        }}
+      />
+      <Tab.Screen
+        name="Trip"
+        component={TripScreen}
+        options={{
+          tabBarActiveTintColor: colors.violetDark,
+          tabBarActiveBackgroundColor: colors.violetSoft,
+        }}
+      />
+      <Tab.Screen
+        name="Alerts"
+        component={AlertsScreen}
+        options={{
+          tabBarActiveTintColor: colors.amberDark,
+          tabBarActiveBackgroundColor: colors.amberSoft,
+        }}
+      />
+      <Tab.Screen
+        name="Wallet"
+        component={WalletScreen}
+        options={{
+          tabBarActiveTintColor: colors.tealDark,
+          tabBarActiveBackgroundColor: colors.tealSoft,
+        }}
+      />
     </Tab.Navigator>
   );
 }
@@ -122,9 +179,18 @@ const styles = StyleSheet.create({
     flex: 1,
     width: '100%',
     maxWidth: 430,
+    marginVertical: 16,
     backgroundColor: colors.background,
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
+    // Rounded like a mobile phone: big corner radius, content clipped
+    // inside it, soft shadow so it reads as a device on the page.
+    borderRadius: radius.phone,
+    overflow: 'hidden',
+    borderWidth: 1,
     borderColor: colors.navySoft,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.35,
+    shadowRadius: 32,
+    elevation: 16,
   },
 });
