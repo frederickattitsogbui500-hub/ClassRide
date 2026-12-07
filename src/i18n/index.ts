@@ -7,6 +7,8 @@ import fr from './fr.json';
 i18n.use(initReactI18next).init({
   // Note: `compatibilityJSON: 'v4'` from the original draft is not needed —
   // i18next 27 uses JSON v4 format by default, and the option no longer exists.
+  // `initImmediate` from the follow-up draft is also gone in i18next 27 —
+  // with resources passed inline here, init is synchronous by default.
   resources: {
     en: { translation: en },
     fr: { translation: fr },

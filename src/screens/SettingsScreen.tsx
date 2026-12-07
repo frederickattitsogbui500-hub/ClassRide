@@ -4,8 +4,9 @@ import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { colors, fontSize } from '../theme';
 import { Chip, Field, PrimaryButton, SecondaryButton, SectionTitle } from '../components/ui';
+import { TravelModeSelector } from '../components/TravelModeSelector';
 import { useApp } from '../context/AppContext';
-import { TRANSIT_SYSTEMS, TRAVEL_MODES, type TravelMode } from '../data/timetable';
+import { TRANSIT_SYSTEMS, type TravelMode } from '../data/timetable';
 import { isFirebaseConfigured } from '../lib/firebase';
 import type { AppLanguage } from '../lib/storage';
 
@@ -13,6 +14,16 @@ const LANGUAGE_OPTIONS: { code: AppLanguage; label: string }[] = [
   { code: 'en', label: 'English (EN)' },
   { code: 'fr', label: 'French (FR)' },
 ];
+
+/** Display label for a stored transit-system value (stored values stay English). */
+const TRANSIT_SYSTEM_KEYS: Record<string, 'ttc' | 'go' | 'ttcAndGo' | 'yrt' | 'miway' | 'other'> = {
+  TTC: 'ttc',
+  'GO Transit': 'go',
+  'TTC + GO Transit': 'ttcAndGo',
+  'YRT / Viva': 'yrt',
+  MiWay: 'miway',
+  Other: 'other',
+};
 
 export default function SettingsScreen() {
   const navigation = useNavigation<any>();
@@ -65,44 +76,47 @@ export default function SettingsScreen() {
           ))}
         </View>
 
-        <SectionTitle>Home &amp; travel</SectionTitle>
-        <Field label="Home address or area" value={homeAddress} onChangeText={setHomeAddress} />
-        <Field label="City" value={city} onChangeText={setCity} />
+        <SectionTitle>{t('settings.homeAndTravel')}</SectionTitle>
+        <Field label={t('settings.homeAddress')} value={homeAddress} onChangeText={setHomeAddress} />
+        <Field label={t('settings.city')} value={city} onChangeText={setCity} />
 
-        <Text style={styles.fieldLabel}>Travel mode</Text>
-        <View style={styles.chipRow}>
-          {TRAVEL_MODES.map((m) => (
-            <Chip key={m.id} label={m.label} selected={travelMode === m.id} onPress={() => setTravelMode(m.id)} />
-          ))}
-        </View>
+        <TravelModeSelector selectedMode={travelMode} onSelectMode={setTravelMode} />
         <Field
-          label="Usual travel time (minutes)"
+          label={t('settings.travelTime')}
           value={travelMinutes}
           onChangeText={setTravelMinutes}
           keyboardType="number-pad"
-          hint="Your usual door-to-campus time. Other travel modes scale from this."
+          hint={t('settings.travelTimeHint')}
         />
         <Field
-          label="Safety buffer (minutes)"
+          label={t('settings.safetyBuffer')}
           value={bufferMinutes}
           onChangeText={setBufferMinutes}
           keyboardType="number-pad"
-          hint="Extra time added on top of travel time before your class."
+          hint={t('settings.safetyBufferHint')}
         />
 
-        <Text style={styles.fieldLabel}>Transit system</Text>
+        <Text style={styles.fieldLabel}>{t('settings.transitSystem')}</Text>
         <View style={styles.chipRow}>
-          {TRANSIT_SYSTEMS.map((s) => (
-            <Chip key={s} label={s} selected={transitSystem === s} onPress={() => setTransitSystem(s)} />
-          ))}
+          {TRANSIT_SYSTEMS.map((s) => {
+            const key = TRANSIT_SYSTEM_KEYS[s];
+            return (
+              <Chip
+                key={s}
+                label={key ? t(`transit.${key}`) : s}
+                selected={transitSystem === s}
+                onPress={() => setTransitSystem(s)}
+              />
+            );
+          })}
         </View>
 
-        <PrimaryButton label="Save settings" onPress={handleSave} />
+        <PrimaryButton label={t('settings.saveSettings')} onPress={handleSave} />
 
-        <SectionTitle>Firebase</SectionTitle>
+        <SectionTitle>{t('settings.firebase')}</SectionTitle>
         <View style={styles.firebaseCard}>
           <Text style={styles.bodyText}>
-            Status: {isFirebaseConfigured ? 'Configured' : 'Not configured'}
+            {t('settings.status')}: {isFirebaseConfigured ? 'Configured' : t('settings.notConfigured')}
           </Text>
           <Text style={styles.hintText}>
             {isFirebaseConfigured
@@ -111,13 +125,13 @@ export default function SettingsScreen() {
           </Text>
         </View>
 
-        <SectionTitle>About</SectionTitle>
+        <SectionTitle>{t('settings.about')}</SectionTitle>
         <Text style={styles.hintText}>ClassRide v1.0.0 — built with React Native + Expo.</Text>
         <View style={styles.spacer} />
         <SecondaryButton label="How it works" onPress={() => navigation.navigate('HowItWorks')} />
         <View style={styles.spacer} />
         <SecondaryButton
-          label="Start onboarding again"
+          label={t('settings.startOnboarding')}
           onPress={() =>
             Alert.alert('Start over?', 'This shows the welcome screens again. Your classes stay saved.', [
               { text: 'Cancel', style: 'cancel' },
