@@ -4,14 +4,18 @@
 // the platform file automatically, and TypeScript resolves this file.
 // On web, react-native-maps needs a Google Maps JavaScript API key, which
 // does not exist — so the web map is an OpenStreetMap export embed in a
-// WebView (an iframe on web). It is keyless and frameable, shows the
-// Brampton -> campus area with a pin on the campus, but it supports one
-// marker only and no route line. The "Open in Maps" button below it gives
-// the real turn-by-turn route in the selected travel mode.
+// plain HTML <iframe>. It is keyless and frameable, shows the Brampton ->
+// campus area with a pin on the campus, but it supports one marker only
+// and no route line. The "Open in Maps" button below it gives the real
+// turn-by-turn route in the selected travel mode.
+//
+// NOTE: this used to be a react-native-webview <WebView>, but webview
+// dropped web support in v13+, so on web it rendered only the error
+// "React Native WebView does not support this platform." and an empty
+// frame. A plain <iframe> is what actually renders on web.
 
 import React from 'react';
 import { Linking, StyleSheet, Text, View } from 'react-native';
-import { WebView } from 'react-native-webview';
 import { colors, fontSize, radius } from '../theme';
 import { SecondaryButton } from './ui';
 import { directionsUrl, osmEmbedUrl } from '../lib/maps';
@@ -21,7 +25,11 @@ export default function TripMap({ mode, homeAddress }: { mode: TravelMode; homeA
   return (
     <View style={styles.wrap}>
       <View style={styles.mapFrame}>
-        <WebView source={{ uri: osmEmbedUrl() }} style={styles.map} />
+        <iframe
+          src={osmEmbedUrl()}
+          title="Map of the Brampton area to Progress Campus"
+          style={{ border: 0, width: '100%', height: '100%', display: 'block' }}
+        />
       </View>
       <Text style={styles.caption}>
         Map of the Brampton area to Progress Campus, with a pin on the campus. It shows the
@@ -44,7 +52,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.cardBorder,
   },
-  map: { flex: 1 },
   caption: {
     fontSize: fontSize.small,
     color: colors.textSecondary,

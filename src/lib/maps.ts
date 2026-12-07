@@ -6,9 +6,9 @@
 //   in Expo Go. Two markers (home, campus) plus a straight overview line.
 //   The line is NOT the road route — a real road route needs the Google
 //   Directions API, which needs a key.
-// - Web demo: an OpenStreetMap export embed in a WebView. It is frameable
-//   and keyless, but it supports one marker only (the campus) and no route
-//   line, so it shows the area rather than the route.
+// - Web demo: an OpenStreetMap export embed in a plain <iframe>. It is
+//   frameable and keyless, but it supports one marker only (the campus)
+//   and no route line, so it shows the area rather than the route.
 // - Both: an "Open in Maps" link to Google Maps directions, which DOES
 //   follow the selected travel mode and gives turn-by-turn directions.
 
