@@ -1,5 +1,7 @@
+import './src/i18n';
 import React from 'react';
 import { ActivityIndicator, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator, type BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
@@ -99,6 +101,7 @@ function MainTabs() {
 
 function RootNavigator() {
   const { ready, onboarded } = useApp();
+  const { t } = useTranslation();
 
   if (!ready) {
     return (
@@ -116,7 +119,7 @@ function RootNavigator() {
           <Stack.Screen
             name="Settings"
             component={SettingsScreen}
-            options={{ headerShown: true, title: 'Settings', headerTintColor: colors.navy }}
+            options={{ headerShown: true, title: t('settings.title'), headerTintColor: colors.navy }}
           />
           <Stack.Screen
             name="HowItWorks"

@@ -1,12 +1,14 @@
 import React from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { colors, fontSize } from '../theme';
 import { PrimaryButton, SecondaryButton } from '../components/ui';
 import { useApp } from '../context/AppContext';
 
 export default function OnboardingWelcome() {
   const navigation = useNavigation<any>();
+  const { t } = useTranslation();
   const { startOwnTimetable } = useApp();
 
   return (
@@ -15,7 +17,7 @@ export default function OnboardingWelcome() {
         <View style={styles.logoBadge}>
           <Text style={styles.logoText}>ClassRide</Text>
         </View>
-        <Text style={styles.headline}>Never miss class because of transit again</Text>
+        <Text style={styles.headline}>{t('welcome.tagline')}</Text>
         <Text style={styles.sub}>
           ClassRide connects your class timetable with transit times, so you always know
           exactly when to leave home — for high school, college, or university students,
@@ -28,9 +30,9 @@ export default function OnboardingWelcome() {
           <Text style={styles.point}>•  See your trip, step by step</Text>
         </View>
 
-        <PrimaryButton label="Get Started" onPress={() => navigation.navigate('OnboardingTimetable')} />
+        <PrimaryButton label={t('welcome.getStarted')} onPress={() => navigation.navigate('OnboardingTimetable')} />
         <SecondaryButton
-          label="Use your own timetable"
+          label={t('welcome.customTimetable')}
           onPress={() => {
             startOwnTimetable();
             navigation.navigate('OnboardingTimetable');

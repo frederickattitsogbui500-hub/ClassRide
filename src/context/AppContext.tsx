@@ -1,12 +1,16 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ClassItem, Settings } from '../data/timetable';
+import i18n from '../i18n';
 import {
   loadClasses,
+  loadLanguage,
   loadOnboarded,
   loadSettings,
   saveClasses,
+  saveLanguage,
   saveOnboarded,
   saveSettings,
+  type AppLanguage,
 } from '../lib/storage';
 
 interface AppState {
@@ -14,6 +18,9 @@ interface AppState {
   onboarded: boolean;
   classes: ClassItem[];
   settings: Settings;
+  /** App language ('en' | 'fr'), persisted in AsyncStorage. */
+  language: AppLanguage;
+  setLanguage: (lang: AppLanguage) => Promise<void>;
   addClass: (cls: ClassItem) => void;
   removeClass: (id: string) => void;
   /** Start setup with a blank timetable (demo visitors entering their own classes). */
@@ -28,6 +35,7 @@ const AppContext = createContext<AppState | null>(null);
 export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [onboarded, setOnboarded] = useState(false);
+  const [language, setLanguageState] = useState<AppLanguage>('en');
   const [classes, setClasses] = useState<ClassItem[]>([]);
   const [settings, setSettings] = useState<Settings>({
     school: '',
@@ -43,16 +51,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     (async () => {
-      const [loadedClasses, loadedSettings, loadedOnboarded] = await Promise.all([
+      const [loadedClasses, loadedSettings, loadedOnboarded, loadedLanguage] = await Promise.all([
         loadClasses(),
         loadSettings(),
         loadOnboarded(),
+        loadLanguage(),
       ]);
       setClasses(loadedClasses);
       setSettings(loadedSettings);
       setOnboarded(loadedOnboarded);
+      setLanguageState(loadedLanguage);
+      await i18n.changeLanguage(loadedLanguage);
       setReady(true);
     })();
+  }, []);
+
+  const setLanguage = useCallback(async (lang: AppLanguage) => {
+    setLanguageState(lang);
+    await i18n.changeLanguage(lang);
+    await saveLanguage(lang);
   }, []);
 
   const addClass = (cls: ClassItem) => {
@@ -105,6 +122,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       onboarded,
       classes,
       settings,
+      language,
+      setLanguage,
       addClass,
       removeClass,
       startOwnTimetable,
@@ -112,7 +131,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       completeOnboarding,
       restartOnboarding,
     }),
-    [ready, onboarded, classes, settings, startOwnTimetable, updateSettings],
+    [ready, onboarded, classes, settings, language, setLanguage, startOwnTimetable, updateSettings],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

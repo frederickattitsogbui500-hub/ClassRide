@@ -1,15 +1,23 @@
 import React, { useState } from 'react';
 import { Alert, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { colors, fontSize } from '../theme';
 import { Chip, Field, PrimaryButton, SecondaryButton, SectionTitle } from '../components/ui';
 import { useApp } from '../context/AppContext';
 import { TRANSIT_SYSTEMS, TRAVEL_MODES, type TravelMode } from '../data/timetable';
 import { isFirebaseConfigured } from '../lib/firebase';
+import type { AppLanguage } from '../lib/storage';
+
+const LANGUAGE_OPTIONS: { code: AppLanguage; label: string }[] = [
+  { code: 'en', label: 'English (EN)' },
+  { code: 'fr', label: 'French (FR)' },
+];
 
 export default function SettingsScreen() {
   const navigation = useNavigation<any>();
-  const { settings, updateSettings, restartOnboarding } = useApp();
+  const { t } = useTranslation();
+  const { settings, updateSettings, restartOnboarding, language, setLanguage } = useApp();
 
   const [homeAddress, setHomeAddress] = useState(settings.homeAddress);
   const [city, setCity] = useState(settings.city);
@@ -43,7 +51,19 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-        <Text style={styles.title}>Settings</Text>
+        <Text style={styles.title}>{t('settings.title')}</Text>
+
+        <SectionTitle>{t('settings.language')}</SectionTitle>
+        <View style={styles.chipRow}>
+          {LANGUAGE_OPTIONS.map((option) => (
+            <Chip
+              key={option.code}
+              label={option.label}
+              selected={language === option.code}
+              onPress={() => void setLanguage(option.code)}
+            />
+          ))}
+        </View>
 
         <SectionTitle>Home &amp; travel</SectionTitle>
         <Field label="Home address or area" value={homeAddress} onChangeText={setHomeAddress} />

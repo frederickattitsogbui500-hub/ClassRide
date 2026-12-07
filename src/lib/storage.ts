@@ -49,3 +49,24 @@ export async function loadOnboarded(): Promise<boolean> {
 export async function saveOnboarded(value: boolean): Promise<void> {
   await AsyncStorage.setItem(ONBOARDED_KEY, value ? 'true' : 'false');
 }
+
+const LANGUAGE_KEY = 'classride.language.v1';
+
+export type AppLanguage = 'en' | 'fr';
+
+export async function saveLanguage(lang: AppLanguage): Promise<void> {
+  try {
+    await AsyncStorage.setItem(LANGUAGE_KEY, lang);
+  } catch {
+    // Ignore storage write errors in restricted/offline web contexts
+  }
+}
+
+export async function loadLanguage(): Promise<AppLanguage> {
+  try {
+    const saved = await AsyncStorage.getItem(LANGUAGE_KEY);
+    return saved === 'fr' ? 'fr' : 'en';
+  } catch {
+    return 'en';
+  }
+}

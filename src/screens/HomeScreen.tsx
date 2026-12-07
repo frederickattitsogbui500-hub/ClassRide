@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { colors, fontSize } from '../theme';
 import { Card, SectionTitle } from '../components/ui';
 import { useApp } from '../context/AppContext';
@@ -18,6 +19,7 @@ import {
 
 export default function HomeScreen() {
   const navigation = useNavigation<any>();
+  const { t } = useTranslation();
   const { classes, settings } = useApp();
   const [now, setNow] = useState(new Date());
 
@@ -57,7 +59,7 @@ export default function HomeScreen() {
         {next && leaveBy ? (
           <Card style={styles.nextCard}>
             <Text style={styles.nextLabel}>
-              Next class · {relativeDayLabel(next.start, now)}
+              {t('home.nextClass')} · {relativeDayLabel(next.start, now)}
             </Text>
             <Text style={styles.nextCourse}>{next.cls.course}</Text>
             <Text style={styles.nextMeta}>
@@ -66,7 +68,7 @@ export default function HomeScreen() {
             </Text>
 
             <View style={styles.leaveBox}>
-              <Text style={styles.leaveBy}>Leave by {timeLabel(leaveBy)}</Text>
+              <Text style={styles.leaveBy}>{t('home.leaveBy')} {timeLabel(leaveBy)}</Text>
               <Text style={styles.countdown}>
                 {msToLeave > 0 ? `Leave in ${formatCountdown(msToLeave)}` : 'Leave now!'}
               </Text>
@@ -87,7 +89,7 @@ export default function HomeScreen() {
         <Card>
           <Text style={styles.bodyText}>
             {next
-              ? `Next departure around ${leaveBy ? timeLabel(leaveBy) : ''} from ${settings.homeAddress} — scheduled, not live.`
+              ? `Next departure around ${leaveBy ? timeLabel(leaveBy) : ''} from ${settings.homeAddress} — ${t('home.scheduledNote')}.`
               : 'No trip planned right now.'}
           </Text>
           <Text style={styles.hintText}>
@@ -100,7 +102,7 @@ export default function HomeScreen() {
         <TouchableOpacity onPress={() => navigation.navigate('Wallet')}>
           <Card>
             <Text style={styles.bodyText}>
-              PRESTO balance:{' '}
+              {t('home.prestoBalance')}:{' '}
               <Text style={styles.bold}>
                 {settings.prestoBalance ? `$${settings.prestoBalance}` : 'not set yet'}
               </Text>
@@ -109,7 +111,7 @@ export default function HomeScreen() {
           </Card>
         </TouchableOpacity>
 
-        <SectionTitle>Today&apos;s classes</SectionTitle>
+        <SectionTitle>{t('home.todaysClasses')}</SectionTitle>
         {todayClasses.length === 0 ? (
           <Card>
             <Text style={styles.bodyText}>No classes today. Enjoy the day off.</Text>
