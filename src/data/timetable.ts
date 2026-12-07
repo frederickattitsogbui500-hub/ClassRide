@@ -62,6 +62,12 @@ export const CAMPUS_NAME = 'Centennial College — Progress Campus';
 export const CAMPUS_ADDRESS = '941 Progress Ave, Scarborough, ON';
 export const WALK_MINUTES_FROM_STOP = 8;
 
+// Map pins. Home is the Brampton city area — the app only stores the city
+// ("Brampton, ON"), not a street address, so the pin is the city centre,
+// not Frederick's front door. Campus is Progress Campus itself.
+export const HOME_COORDS = { latitude: 43.68833, longitude: -79.76083 };
+export const CAMPUS_COORDS = { latitude: 43.78424, longitude: -79.23164 };
+
 export const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 export const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 

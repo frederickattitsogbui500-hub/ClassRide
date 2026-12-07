@@ -3,6 +3,7 @@ import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { colors, fontSize } from '../theme';
 import { Card, Chip, SectionTitle } from '../components/ui';
+import TripMap from '../components/TripMap';
 import { useApp } from '../context/AppContext';
 import {
   CAMPUS_ADDRESS,
@@ -53,6 +54,9 @@ export default function TripScreen() {
                 </Text>
               ) : null}
             </Card>
+
+            {/* Map: shown for in-person classes only — online classes need no trip. */}
+            {selected.online ? null : <TripMap mode={mode} homeAddress={settings.homeAddress} />}
 
             <SectionTitle>How are you travelling?</SectionTitle>
             <View style={styles.chipRow}>
